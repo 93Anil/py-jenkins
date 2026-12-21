@@ -14,8 +14,9 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing pytest'
-                bat 'python -m pip install pytest'
+                dir('py-jenkins') {
+                    bat 'python -m pip install pytest'
+                }
             }
         }
 
@@ -24,6 +25,7 @@ pipeline {
                 dir('py-jenkins') {
                     echo 'Running Python automated tests'
                     bat 'python -m pytest -v testcase.py'
+                }
             }
         }
 
@@ -31,7 +33,6 @@ pipeline {
             steps {
                 echo 'All tests passed!'
                 echo 'Deploying application...'
-
                 bat 'echo Application deployed successfully'
             }
         }
@@ -46,5 +47,4 @@ pipeline {
             echo 'Tests failed! Deployment has been stopped.'
         }
     }
-}
 }
