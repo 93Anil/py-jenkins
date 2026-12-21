@@ -1,0 +1,53 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Getting Python application from Git'
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                echo 'Installing pytest'
+                sh 'python3 -m pip install pytest'
+            }
+        }
+
+        stage('Testing') {
+            steps {
+                echo 'Running Python automated tests'
+                sh 'python3 -m pytest -v test_app.py'
+            }
+        }
+
+        stage('Deployment') {
+            when {
+                expression {
+                    currentBuild.currentResult == 'SUCCESS'
+                }
+            }
+            steps {
+                echo 'All tests passed!'
+                echo 'Deploying Python application...'
+
+                // Replace this with your actual deployment command
+                sh 'echo "Application deployed successfully"'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Tests failed! Deployment has been stopped.'
+        }
+    }
+}
