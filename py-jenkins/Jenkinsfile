@@ -21,8 +21,9 @@ pipeline {
 
         stage('Testing') {
             steps {
-                echo 'Running Python automated tests'
-                bat 'python -m pytest -v testcase.py'
+                dir('py-jenkins') {
+                    echo 'Running Python automated tests'
+                    bat 'python -m pytest -v testcase.py'
             }
         }
 
