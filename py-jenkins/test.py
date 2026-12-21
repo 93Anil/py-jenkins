@@ -1,9 +1,15 @@
-# Get input from the user
-num1 = float(input("Enter the first number: "))
-num2 = float(input("Enter the second number: "))
 
-# Add the two numbers
-sum_result = num1 + num2
+# Addition function
+def add(num1, num2):
+    return num1 + num2
 
-# Display the result
-print("The sum is:", sum_result)
+
+# Run interactive program only when executed directly
+if __name__ == "__main__":
+
+    num1 = float(input("Enter the first number: "))
+    num2 = float(input("Enter the second number: "))
+
+    sum_result = add(num1, num2)
+
+    print("The sum is:", sum_result)
