@@ -1,3 +1,4 @@
+
 pipeline {
 
     agent any
@@ -6,37 +7,31 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Getting Python application from Git'
-                url: 'https://github.com/93Anil/py-jenkins.git'
+                echo 'Checking out Python application'
+                checkout scm
             }
         }
 
         stage('Install Dependencies') {
             steps {
                 echo 'Installing pytest'
-                sh 'python3 -m pip install pytest'
+                bat 'python -m pip install pytest'
             }
         }
 
         stage('Testing') {
             steps {
                 echo 'Running Python automated tests'
-                sh 'python3 -m pytest -v test_app.py'
+                bat 'python -m pytest -v testcase.py'
             }
         }
 
         stage('Deployment') {
-            when {
-                expression {
-                    currentBuild.currentResult == 'SUCCESS'
-                }
-            }
             steps {
                 echo 'All tests passed!'
-                echo 'Deploying Python application...'
+                echo 'Deploying application...'
 
-                // Replace this with your actual deployment command
-                sh 'echo "Application deployed successfully"'
+                bat 'echo Application deployed successfully'
             }
         }
     }
